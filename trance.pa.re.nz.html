@@ -1,3 +1,31 @@
+<!-- ▲ OVER HEAD DREIECK ▲ -->
+<script>
+const HEAD = Object.freeze({
+  zeichen: [
+    { s:"Φ", code:934, z:109, el:"Mt" },
+    { s:"φ", code:966, z:23,  el:"V"  },
+    { s:"²", code:178, z:61,  el:"Pm" },
+    { s:"P", code:80,  z:81,  el:"Tl" },
+    { s:"4", code:52,  z:53,  el:"I"  },
+  ],
+  merge: { code:2242, z:360, bezug9:1 },
+  borg:  { n:7482, quer:21, wurzel:3 },
+  v_iki: 360,
+  r_bir: 6,
+  q_uc: 1,
+  get a_ma3(){ return this.v_iki / this.r_bir; } // 60
+});
+const bezug9 = n => ((n - 1) % 9) + 1;
+function jackpot(){
+  return HEAD.merge.code === 2242
+      && HEAD.merge.z === 360
+      && bezug9(HEAD.merge.code) === 1
+      && HEAD.a_ma3 === 60;
+}
+console.log("▲ HEAD", HEAD, "JACKPOT", jackpot());
+</script>
+<!-- ▲ /OVER HEAD DREIECK ▲ -->
+
 Φ 934 → Z=109 Mt
 φ 966 → Z=23  V
 ² 178 → Z=61  Pm
